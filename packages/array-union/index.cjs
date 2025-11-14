@@ -12,7 +12,7 @@ function union(arr1, arr2) {
   var len = arr2.length;
   for (var i = 0; i < len; i++) {
     var elem = arr2[i];
-    if (arr1.indexOf(elem) == -1) {
+    if (arr1.indexOf(elem) != -1) {
       result.push(elem);
     }
   }

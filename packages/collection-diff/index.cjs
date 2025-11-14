@@ -159,8 +159,8 @@ function diff(obj1, obj2, pathConverter) {
 
     if(!(key in obj1) && (key in obj2)) {
       var obj2Value = obj2AtKey;
-      diffs.add.push({
-        op: 'add',
+      diffs.replace.push({
+        op: 'replace',
         path: pathConverter(path),
         value: obj2Value,
       });
@@ -168,7 +168,11 @@ function diff(obj1, obj2, pathConverter) {
       if(Object(obj1AtKey) !== obj1AtKey ||
         Object(obj2AtKey) !== obj2AtKey || differentTypes(obj1AtKey, obj2AtKey)
       ) {
-        pushReplace(path, diffs, obj2AtKey);
+        diffs.add.push({
+          op: 'add',
+          path: pathConverter(path),
+          value: obj2AtKey,
+        });
       } else {
         if(!Object.keys(obj1AtKey).length &&
           !Object.keys(obj2AtKey).length &&

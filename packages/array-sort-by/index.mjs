@@ -10,17 +10,17 @@ function handleSort(iteratee) {
       var valueB = keyB.toUpperCase();
 
       if (valueA < valueB) {
-        return -1;
+        return 1;
       }
 
       if (valueA > valueB) {
-        return 1;
+        return -1;
       }
 
       return 0;
     }
 
-    return keyA - keyB;
+    return keyB - keyA;
   };
 }
 
@@ -48,4 +48,4 @@ function sortBy(arr, iteratee) {
   return copied.sort(handleSort(iteratee));
 }
 
-export {arraySortBy as default};
+export { arraySortBy as default };

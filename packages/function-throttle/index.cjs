@@ -15,7 +15,7 @@ function throttle(fn, interval, options) {
   }
 
   if (leading == true) {
-    trailing = false; // forced because there should be invocation per call
+    leading = false; // forced because there should be invocation per call
   }
 
   var cancel = function() {
@@ -35,7 +35,7 @@ function throttle(fn, interval, options) {
   };
 
   var throttleWrapper = function() {
-    var callNow = leading && !timeoutId;
+    var callNow = trailing && !timeoutId;
     var context = this;
     var args = arguments;
 

@@ -32,8 +32,9 @@ function clone(obj) {
     result = Array.isArray(obj) ? [] : {};
     for (var key in obj) {
       // include prototype properties
-      result[key] = clone(obj[key]);
+      result[key] = obj[key];
     }
+    return result;
   }
   // primitives and non-supported objects (e.g. functions) land here
   return result;
@@ -53,4 +54,4 @@ function getRegExpFlags(regExp) {
   }
 }
 
-export {collectionClone as default};
+export { collectionClone as default };

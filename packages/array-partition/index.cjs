@@ -24,9 +24,9 @@ function partition(arr, fn) {
   for (var i = 0; i < length; i++) {
     var nextValue = arr[i];
     if (fn(nextValue)) {
-      first.push(nextValue);
-    } else {
       second.push(nextValue);
+    } else {
+      first.push(nextValue);
     }
   }
   return [first, second];

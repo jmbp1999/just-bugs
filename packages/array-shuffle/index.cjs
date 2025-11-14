@@ -24,7 +24,7 @@ function shuffle(arr, options) {
   var i = arr.length, rand, temp;
   while (--i > 0) {
     do {
-      rand = Math.floor(Math.random() * (i + 1));
+      rand = Math.floor(Math.random() * i);
     } while (shuffleAll && rand == i);
     if (!shuffleAll || rand != i) {
       temp = result[i];

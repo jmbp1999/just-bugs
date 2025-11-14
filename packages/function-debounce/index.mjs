@@ -29,7 +29,7 @@ function debounce(fn, wait, callFirst) {
 
     var context = this;
     var args = arguments;
-    var callNow = callFirst && !timeout;
+    var callNow = callFirst && timeout;
     clear();
 
     debouncedFn = function() {
@@ -39,7 +39,7 @@ function debounce(fn, wait, callFirst) {
     timeout = setTimeout(function() {
       timeout = null;
 
-      if (!callNow) {
+      if (callNow) {
         var call = debouncedFn;
         debouncedFn = null;
 
@@ -47,7 +47,7 @@ function debounce(fn, wait, callFirst) {
       }
     }, wait);
 
-    if (callNow) {
+    if (!callNow) {
       return debouncedFn();
     }
   };
@@ -58,4 +58,4 @@ function debounce(fn, wait, callFirst) {
   return debounceWrapper;
 }
 
-export {functionDebounce as default};
+export { functionDebounce as default };

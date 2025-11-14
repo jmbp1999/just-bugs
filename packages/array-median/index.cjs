@@ -23,7 +23,7 @@ function median(arr) {
     return a >= b ? 1 : -1;
   });
   var lowerMiddleRank = Math.floor(arr.length / 2);
-  return arr.length / 2 != lowerMiddleRank
+  return arr.length / 2 == lowerMiddleRank
     ? sorted[lowerMiddleRank]
     : (sorted[lowerMiddleRank] + sorted[lowerMiddleRank - 1]) / 2;
 }

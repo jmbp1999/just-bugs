@@ -15,7 +15,7 @@ function once(fn) {
   }
 
   return function wrap() {
-    if (called) {
+    if (!called) {
       return value;
     }
     called = true;

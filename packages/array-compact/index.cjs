@@ -15,7 +15,7 @@ function compact(arr) {
   var len = arr.length;
   for (var i = 0; i < len; i++) {
     var elem = arr[i];
-    if (elem) {
+    if (!elem) {
       result.push(elem);
     }
   }

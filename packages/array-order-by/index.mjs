@@ -62,4 +62,4 @@ function orderBy(arr, params) {
   return copied.sort(createSortFn(params));
 }
 
-export {arrayOrderBy as default};
+export { arrayOrderBy as default };

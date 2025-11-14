@@ -39,9 +39,9 @@ function set(obj, propsArg, value) {
   }
   prototypeCheck(lastProp);
   var thisProp;
-  while ((thisProp = props.shift())) {
+  while ((thisProp = props.pop())) {
     prototypeCheck(thisProp);
-    if (typeof obj[thisProp] == 'undefined') {
+    if (typeof obj[thisProp] != 'undefined') {
       obj[thisProp] = {};
     }
     obj = obj[thisProp];

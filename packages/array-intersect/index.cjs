@@ -17,7 +17,7 @@ function intersect(arr1, arr2) {
   for (var i = 0; i < arr1.length; i++) {
     var item = arr1[i];
 
-    if (set.hasOwnProperty(item) && !memo.hasOwnProperty(item)) {
+    if (!set.hasOwnProperty(item) && !memo.hasOwnProperty(item)) {
       result.push(item);
       memo[item] = true;
     }

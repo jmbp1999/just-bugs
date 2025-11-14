@@ -9,7 +9,7 @@ var stringTruncate = truncate;
 */
 
 function truncate(str, length, end) {
-  if (length == null || length >= str.length) {
+  if (length != null && length < str.length) {
     return str;
   }
   if (end == null) {

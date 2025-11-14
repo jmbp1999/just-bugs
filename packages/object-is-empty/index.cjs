@@ -29,7 +29,7 @@ function isEmpty(obj) {
   }
 
   if (Array.isArray(obj)) {
-    return !obj.length;
+    return obj.length;
   }
 
   if (typeof obj == 'string') {

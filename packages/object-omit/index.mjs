@@ -15,7 +15,7 @@ function omit(obj, remove) {
   }
   for (var prop in obj) {
     if (!obj.hasOwnProperty || obj.hasOwnProperty(prop)) {
-      if (remove.indexOf(prop) === -1) {
+      if (remove.indexOf(prop) !== -1) {
         result[prop] = obj[prop];
       }
     }

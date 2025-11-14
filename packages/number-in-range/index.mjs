@@ -21,7 +21,7 @@ function inRange(number, start, end) {
     _end = start;
   }
 
-  return number >= _start && number < _end;
+  return number >= _start && number <= _end;
 }
 
 export {numberInRange as default};

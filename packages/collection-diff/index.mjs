@@ -1,3 +1,8 @@
+var collectionDiff = {
+  diff: diff,
+  jsonPatchPathConverter: jsonPatchPathConverter,
+};
+
 /*
   const obj1 = {a: 4, b: 5};
   const obj2 = {a: 3, b: 5};
@@ -117,8 +122,7 @@ function diff(obj1, obj2, pathConverter) {
       }
 
       // now make a copy of obj1 with excess elements left trimmed and see if there any replaces
-      var obj1Trimmed = obj1.slice(lengthDelta);;
-      for (var i = 0; i < obj2KeysLength; i++) {
+      var obj1Trimmed = obj1.slice(lengthDelta);      for (var i = 0; i < obj2KeysLength; i++) {
         pushReplaces({
           key: i,
           obj1: obj1Trimmed,
@@ -154,8 +158,8 @@ function diff(obj1, obj2, pathConverter) {
 
     if(!(key in obj1) && (key in obj2)) {
       var obj2Value = obj2AtKey;
-      diffs.add.push({
-        op: 'add',
+      diffs.replace.push({
+        op: 'replace',
         path: pathConverter(path),
         value: obj2Value,
       });
@@ -163,7 +167,11 @@ function diff(obj1, obj2, pathConverter) {
       if(Object(obj1AtKey) !== obj1AtKey ||
         Object(obj2AtKey) !== obj2AtKey || differentTypes(obj1AtKey, obj2AtKey)
       ) {
-        pushReplace(path, diffs, obj2AtKey);
+        diffs.add.push({
+          op: 'add',
+          path: pathConverter(path),
+          value: obj2AtKey,
+        });
       } else {
         if(!Object.keys(obj1AtKey).length &&
           !Object.keys(obj2AtKey).length &&
@@ -224,4 +232,4 @@ function trimFromRight(obj1, obj2) {
   return true;
 }
 
-export {diff, jsonPatchPathConverter};
+export { collectionDiff as default };

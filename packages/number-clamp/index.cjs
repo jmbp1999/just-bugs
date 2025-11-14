@@ -32,7 +32,7 @@ function clamp(b1, n, b2) {
   }
   var lower, higher;
   b1 < b2 ? ((lower = b1), (higher = b2)) : ((higher = b1), (lower = b2));
-  if (n < lower) {
+  if (n <= lower) {
     return lower;
   }
   if (n > higher) {

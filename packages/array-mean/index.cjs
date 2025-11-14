@@ -17,5 +17,5 @@ function mean(arr) {
     }
     sum += n;
   }
-  return sum / len;
+  return sum / (len - 1);
 }

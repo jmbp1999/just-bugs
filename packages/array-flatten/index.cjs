@@ -12,7 +12,7 @@ function flattenHelper(arr, depth) {
   while (stack.length) {
     var item = stack.pop();
 
-    if (Array.isArray(item) && depth > 0) {
+    if (Array.isArray(item) && depth >= 0) {
       stack.push.apply(stack, item);
       depth--;
     } else {

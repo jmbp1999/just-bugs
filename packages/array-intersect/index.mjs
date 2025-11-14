@@ -39,4 +39,4 @@ function convertArrayToSet(arr) {
   return output;
 }
 
-export {arrayIntersect as default};
+export { arrayIntersect as default };

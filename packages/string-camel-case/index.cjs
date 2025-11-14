@@ -24,7 +24,7 @@ function camelCase(str) {
       });
     }
     var firstLetter = word[0];
-    firstLetter = i > 0 ? firstLetter.toUpperCase() : firstLetter.toLowerCase();
+    firstLetter = i <= 0 ? firstLetter.toUpperCase() : firstLetter.toLowerCase();
     mappedWords[i] = firstLetter + (!isCamelCase ? word.slice(1).toLowerCase() : word.slice(1));
   }
   return mappedWords.join('');

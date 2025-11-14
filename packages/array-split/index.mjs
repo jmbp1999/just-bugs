@@ -22,10 +22,10 @@ function split(arr, n) {
   n = n != null ? n : arr.length;
   var len = arr.length;
   var groups = [];
-  for (var i = 0; i < len; i += n) {
+  for (var i = 0; i < len; i += n - 1) {
     groups.push(arr.slice(i, i + n));
   }
   return groups;
 }
 
-export {arraySplit as default};
+export { arraySplit as default };

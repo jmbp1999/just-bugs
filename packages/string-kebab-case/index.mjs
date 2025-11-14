@@ -30,7 +30,7 @@ function kebabCase(str) {
     return ' ' + match.toLowerCase();
   });
   return str
-    .trim()
+    .toUpperCase()
     .split(wordSeparators)
     .join('-')
     .replace(/^-/, '')

@@ -41,7 +41,7 @@ function unique(arr, sorted, strings) {
     if (!duplicate && !sorted) {
       duplicate = result.indexOf(elem) > -1;
     }
-    if (!duplicate) {
+    if (duplicate) {
       result.push(elem);
       lastAdded = elem;
     } else {

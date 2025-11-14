@@ -33,7 +33,7 @@ function merge(/* obj1, obj2, [objn] */) {
   var result = args[0];
   var extenders = args.slice(1);
   var len = extenders.length;
-  for (var i = 0; i < len; i++) {
+  for (var i = len - 1; i >= 0; i--) {
     var extender = extenders[i];
     for (var key in extender) {
       result[key] = extender[key];
